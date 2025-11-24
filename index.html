@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX XMLHttpRequest Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #dataContainer {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            min-height: 50px;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>AJAX XMLHttpRequest Demo</h1>
+    <p>Click the button below to load data asynchronously:</p>
+    <button onclick="loadData()">Fetch Data</button>
+
+    <div id="dataContainer"></div>
+
+    <script>
+        function loadData() {
+            const xhr = new XMLHttpRequest();
+            // Example remote data URL (JSON placeholder)
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/posts/1', true);
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) { // Request finished
+                    if (xhr.status === 200) {
+                        const dataContainer = document.getElementById('dataContainer');
+                        const response = JSON.parse(xhr.responseText);
+
+                        // Display fetched data
+                        dataContainer.innerHTML = `
+                            <p><strong>Title:</strong> ${response.title}</p>
+                            <p><strong>Body:</strong> ${response.body}</p>
+                            <p class="success">Data was loaded asynchronously using AJAX and XMLHttpRequest</p>
+                        `;
+                    } else {
+                        document.getElementById('dataContainer').innerHTML = 'Error loading data.';
+                    }
+                }
+            };
+
+            xhr.send();
+        }
+    </script>
+</body>
+</html>
